@@ -49,7 +49,7 @@ Limitaciones de Meta a tener en cuenta:
    - `BILLING_TEST_MODE` = `1` (opcional, para probar los planes sin pagar).
    - Más adelante, `ANTHROPIC_API_KEY` y las de Meta.
 3. Pulsa **Deploy**. El primer despliegue fallará porque aún no hay base de datos; es normal.
-4. En el proyecto: **Storage → Create Database → Neon (Postgres)** y conéctala al proyecto. Crea `DATABASE_URL` y `DATABASE_URL_UNPOOLED`.
+4. En el proyecto: **Storage → Create Database → Prisma Postgres** (o Neon) y conéctala al proyecto. Sirven tanto `DATABASE_URL` como `POSTGRES_URL`; `scripts/db-env.mjs` adapta los nombres.
 5. **Deployments → ⋯ → Redeploy**. En cada despliegue se aplican solas las migraciones (`prisma migrate deploy`).
 
 No cambies `ENCRYPTION_KEY` después: los tokens de las redes guardados se volverían ilegibles.
