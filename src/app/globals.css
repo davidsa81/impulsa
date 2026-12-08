@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b10;
+  --color-surface: #16161f;
+  --color-surface-2: #1e1e2a;
+  --color-line: #2a2a38;
+  --color-text: #f2f2f7;
+  --color-muted: #a0a0b8;
+  --color-gold: #e2c48a;
+  --color-gold-ink: #1a1408;
+  --color-violet: #5b3df5;
+  --color-violet-soft: #b3a6ff;
+  --color-violet-tint: #221c3d;
+  --color-ok: #6ee7a1;
+  --color-ok-tint: #11291c;
+  --color-warn: #f0cf8e;
+  --color-warn-tint: #2a2112;
+  --color-danger: #ff9b8a;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), sans-serif;
+}
+
+html { background: var(--color-ink); color: var(--color-text); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+@utility card { @apply rounded-2xl border border-line bg-surface p-4; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition disabled:opacity-50; }
+@utility btn-gold { @apply btn bg-gold text-gold-ink hover:brightness-105; }
+@utility btn-violet { @apply btn bg-violet text-white hover:brightness-110; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-text hover:bg-surface-2; }
+@utility input { @apply min-h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-sm text-text placeholder:text-muted focus:border-violet-soft focus:outline-none; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-muted; }
+@utility h1 { @apply font-display text-2xl font-bold tracking-tight; }
+@utility h2 { @apply font-display text-base font-bold; }
+@utility chip { @apply inline-flex items-center rounded-lg px-2 py-0.5 text-xs font-bold; }

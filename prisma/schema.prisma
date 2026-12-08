@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String
+  passwordHash  String
+  plan          String   @default("free") // free | pro | business | agency
+  activeBrandId String?
+  createdAt     DateTime @default(now())
+  brands        Brand[]
+  metaImports   MetaImport[]
+}
+
+// Páginas devueltas por Meta tras el login, pendientes de que el usuario elija cuáles importar.
+model MetaImport {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pagesEnc  String   // JSON cifrado con las páginas y sus tokens
+  createdAt DateTime @default(now())
+}
+
+model Brand {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  kind          String   @default("negocio") // personal | negocio | agencia
+  niche         String   @default("")
+  description   String   @default("")
+  tone          String   @default("cercano")
+  goal          Int      @default(2000)
+  timezone      String   @default("Europe/Madrid")
+  autopilotOn   Boolean  @default(true)
+  postsPerWeek  Int      @default(3)
+  createdAt     DateTime @default(now())
+  accounts      SocialAccount[]
+  ideas         Idea[]
+  posts         Post[]
+  automations   Automation[]
+}
+
+model SocialAccount {
+  id             String   @id @default(cuid())
+  brandId        String
+  brand          Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  platform       String   // instagram | facebook | tiktok | linkedin | youtube
+  externalId     String   // IG user id o Page id
+  pageId         String?  // Página de Facebook asociada (para Instagram)
+  username       String
+  avatarUrl      String?
+  accessTokenEnc String?  // token cifrado (AES-256-GCM)
+  followers      Int      @default(0)
+  demo           Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  snapshots      FollowerSnapshot[]
+
+  @@unique([platform, externalId, brandId])
+}
+
+model FollowerSnapshot {
+  id        String        @id @default(cuid())
+  accountId String
+  account   SocialAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  followers Int
+  takenAt   DateTime      @default(now())
+
+  @@index([accountId, takenAt])
+}
+
+model Idea {
+  id            String   @id @default(cuid())
+  brandId       String
+  brand         Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format        String   // reel | carrusel | post | historia
+  title         String
+  hook          String
+  caption       String
+  hashtags      String   // separados por espacios
+  platforms     String   // separados por comas
+  suggestedDay  Int      // 0 = lunes ... 6 = domingo
+  suggestedTime String   // HH:MM
+  why           String
+  status        String   @default("pending") // pending | approved | discarded
+  createdAt     DateTime @default(now())
+}
+
+model Post {
+  id           String    @id @default(cuid())
+  brandId      String
+  brand        Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  ideaId       String?
+  caption      String
+  mediaUrl     String?
+  platforms    String    // separados por comas
+  scheduledAt  DateTime
+  status       String    @default("scheduled") // scheduled | publishing | published | failed
+  error        String?
+  externalIds  String?   // JSON { platform: id }
+  publishedAt  DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([status, scheduledAt])
+}
+
+model Automation {
+  id           String   @id @default(cuid())
+  brandId      String
+  brand        Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name         String
+  keyword      String
+  publicReply  String
+  dmMessage    String
+  dmLink       String?
+  active       Boolean  @default(true)
+  dmsSent      Int      @default(0)
+  createdAt    DateTime @default(now())
+  events       AutomationEvent[]
+}
+
+model AutomationEvent {
+  id           String     @id @default(cuid())
+  automationId String
+  automation   Automation @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  commentId    String
+  fromUsername String
+  status       String     // sent | failed
+  error        String?
+  createdAt    DateTime   @default(now())
+
+  @@unique([automationId, commentId])
+}
