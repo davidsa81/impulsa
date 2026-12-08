@@ -46,15 +46,15 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
           {brands.map((b) => (
             <form key={b.id} action={setActiveBrand}>
               <input type="hidden" name="brandId" value={b.id} />
-              <button aria-pressed={b.id === brand.id} className={`min-h-10 rounded-full px-4 text-sm font-semibold ${b.id === brand.id ? "bg-gold text-gold-ink" : "border border-line bg-surface"}`}>
+              <button aria-pressed={b.id === brand.id} className={`min-h-10 cursor-pointer rounded-full px-4 text-sm font-semibold transition hover:-translate-y-px ${b.id === brand.id ? "bg-gold text-gold-ink" : "border border-line bg-surface hover:border-[#45455c] hover:bg-surface-2"}`}>
                 {b.name} <span className="font-normal opacity-70">· {b._count.accounts}</span>
               </button>
             </form>
           ))}
           {brands.length < limits.maxBrands ? (
-            <Link href="/onboarding" className="flex min-h-10 items-center rounded-full border border-dashed border-[#4a4a5e] px-4 text-sm text-muted">+ Marca</Link>
+            <Link href="/onboarding" className="flex min-h-10 items-center rounded-full border border-dashed border-[#4a4a5e] px-4 text-sm text-muted hover:border-gold/60 hover:text-gold">+ Marca</Link>
           ) : (
-            <Link href="/app/planes" className="flex min-h-10 items-center rounded-full border border-dashed border-[#4a4a5e] px-4 text-sm text-violet-soft">Más marcas con Agencia</Link>
+            <Link href="/app/planes" className="flex min-h-10 items-center rounded-full border border-dashed border-[#4a4a5e] px-4 text-sm text-violet-soft hover:border-violet-soft hover:bg-violet-tint">Más marcas con Agencia</Link>
           )}
         </div>
       </section>
@@ -70,7 +70,7 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
             </div>
             <form action={disconnectAccount}>
               <input type="hidden" name="accountId" value={a.id} />
-              <button className="min-h-10 rounded-full px-3 text-sm text-muted hover:text-danger">Quitar</button>
+              <button className="min-h-10 cursor-pointer rounded-full px-3 text-sm text-muted hover:bg-danger/10 hover:text-danger">Quitar</button>
             </form>
           </div>
         ))}

@@ -32,12 +32,12 @@ export default async function Analitica({ searchParams }: { searchParams: Promis
 
       <nav aria-label="Periodo" className="grid grid-cols-3 rounded-xl bg-surface-2 p-1">
         {Object.entries(RANGES).map(([k, label]) => (
-          <Link key={k} href={`/app/analitica?r=${k}`} aria-current={k === range ? "page" : undefined} className={`flex min-h-9 items-center justify-center rounded-lg text-sm font-bold ${k === range ? "bg-[#2c2c3c] text-text" : "text-muted"}`}>{label}</Link>
+          <Link key={k} href={`/app/analitica?r=${k}`} aria-current={k === range ? "page" : undefined} className={`flex min-h-9 items-center justify-center rounded-lg text-sm font-bold ${k === range ? "bg-[#2c2c3c] text-text shadow-sm" : "text-muted hover:bg-surface-2 hover:text-text"}`}>{label}</Link>
         ))}
       </nav>
 
       {accounts.length === 0 ? (
-        <div className="card text-sm text-muted">Conecta una red en <Link href="/app/cuentas" className="font-semibold text-gold">Cuentas</Link> para ver tu analítica.</div>
+        <div className="card text-sm text-muted">Conecta una red en <Link href="/app/cuentas" className="font-semibold text-gold underline-offset-4 hover:underline">Cuentas</Link> para ver tu analítica.</div>
       ) : (
         <>
           <div className="card border-[#4a3e26] p-5">

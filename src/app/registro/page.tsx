@@ -17,7 +17,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
         <div><label className="label" htmlFor="password">Contraseña</label><input className="input" id="password" name="password" type="password" autoComplete="new-password" minLength={8} required /></div>
         <button className="btn-gold mt-2">Crear cuenta</button>
       </form>
-      <p className="mt-6 text-center text-sm text-muted">¿Ya tienes cuenta? <Link href="/login" className="font-semibold text-gold">Inicia sesión</Link></p>
+      <p className="mt-6 text-center text-sm text-muted">¿Ya tienes cuenta? <Link href="/login" className="font-semibold text-gold underline-offset-4 hover:underline">Inicia sesión</Link></p>
     </main>
   );
 }

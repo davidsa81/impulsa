@@ -27,7 +27,7 @@ export default async function Piloto({ searchParams }: { searchParams: Promise<{
       <div className="flex items-center justify-between">
         <h1 className="h1">Piloto automático</h1>
         <form action={toggleAutopilot}>
-          <button role="switch" aria-checked={brand.autopilotOn} aria-label="Activar o pausar el piloto automático" className={`flex h-8 w-14 rounded-full p-1 ${brand.autopilotOn ? "justify-end bg-[#1BA35A]" : "justify-start bg-[#3a3a4a]"}`}>
+          <button role="switch" aria-checked={brand.autopilotOn} aria-label="Activar o pausar el piloto automático" className={`flex h-8 w-14 cursor-pointer rounded-full p-1 transition hover:brightness-125 ${brand.autopilotOn ? "justify-end bg-[#1BA35A]" : "justify-start bg-[#3a3a4a]"}`}>
             <span className="size-6 rounded-full bg-text" />
           </button>
         </form>
@@ -42,7 +42,7 @@ export default async function Piloto({ searchParams }: { searchParams: Promise<{
           {[1, 3, 5, 7].map((n) => (
             <form key={n} action={setPostsPerWeek}>
               <input type="hidden" name="n" value={n} />
-              <button aria-pressed={brand.postsPerWeek === n} className={`min-h-11 w-full rounded-xl font-bold ${brand.postsPerWeek === n ? "bg-gold text-gold-ink" : "bg-surface-2"}`}>{n}</button>
+              <button aria-pressed={brand.postsPerWeek === n} className={`min-h-11 w-full cursor-pointer rounded-xl font-bold transition hover:-translate-y-px ${brand.postsPerWeek === n ? "bg-gold text-gold-ink shadow-[0_6px_18px_-8px_rgb(226_196_138/0.6)]" : "border border-line bg-surface-2 hover:border-[#45455c] hover:bg-[#262634]"}`}>{n}</button>
             </form>
           ))}
         </div>
@@ -99,7 +99,7 @@ export default async function Piloto({ searchParams }: { searchParams: Promise<{
               <form className="flex gap-2">
                 <input type="hidden" name="postId" value={p.id} />
                 <button formAction={publishNow} className="btn-ghost min-h-9 text-xs">Publicar ahora</button>
-                {p.status === "scheduled" && <button formAction={cancelPost} className="min-h-9 px-2 text-xs text-muted hover:text-danger">Cancelar</button>}
+                {p.status === "scheduled" && <button formAction={cancelPost} className="min-h-9 cursor-pointer rounded-lg px-2 text-xs text-muted hover:bg-danger/10 hover:text-danger">Cancelar</button>}
               </form>
             )}
           </div>

@@ -6,7 +6,7 @@ export function SubmitButton({ children, pendingText, className }: { children: R
   const { pending } = useFormStatus();
   return (
     <button className={className} disabled={pending} aria-busy={pending}>
-      {pending ? pendingText : children}
+      {pending ? <><span className="spinner" aria-hidden="true" />{pendingText}</> : children}
     </button>
   );
 }

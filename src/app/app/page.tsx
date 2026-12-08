@@ -31,13 +31,13 @@ export default async function Inicio() {
       </div>
 
       {accounts.length === 0 ? (
-        <Link href="/app/cuentas" className="card border-gold/40">
+        <Link href="/app/cuentas" className="card border-gold/40 hover:-translate-y-0.5 hover:border-gold/70">
           <p className="h2">Conecta tu primera red</p>
           <p className="mt-1 text-sm text-muted">Conecta Instagram o Facebook para empezar a crecer en piloto automático.</p>
           <span className="btn-gold mt-4">Conectar ahora</span>
         </Link>
       ) : (
-        <Link href="/app/analitica" className="card block border-[#4a3e26] p-5">
+        <Link href="/app/analitica" className="card block border-[#4a3e26] p-5 hover:-translate-y-0.5 hover:border-gold/60">
           <p className="text-sm text-muted">Seguidores</p>
           <p className="font-display text-4xl font-bold tracking-tight">{followers.toLocaleString("es-ES")}</p>
           <p className={`text-sm font-semibold ${weekGain >= 0 ? "text-ok" : "text-danger"}`}>
@@ -52,7 +52,7 @@ export default async function Inicio() {
         </Link>
       )}
 
-      <Link href="/app/piloto" className="card block">
+      <Link href="/app/piloto" className="card block hover:-translate-y-0.5 hover:border-violet-soft/50">
         <div className="flex items-center justify-between">
           <span className="h2">Piloto automático</span>
           <span className={`chip ${brand.autopilotOn ? "bg-ok-tint text-ok" : "bg-surface-2 text-muted"}`}>{brand.autopilotOn ? "Activo" : "En pausa"}</span>
@@ -67,7 +67,7 @@ export default async function Inicio() {
       <div className="card">
         <p className="h2">Próximas publicaciones</p>
         {nextPosts.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">No hay nada programado. <Link href="/app/piloto" className="font-semibold text-gold">Genera ideas con IA</Link></p>
+          <p className="mt-2 text-sm text-muted">No hay nada programado. <Link href="/app/piloto" className="font-semibold text-gold underline-offset-4 hover:underline">Genera ideas con IA</Link></p>
         ) : (
           <ul className="mt-2 divide-y divide-line">
             {nextPosts.map((p) => (
@@ -82,7 +82,7 @@ export default async function Inicio() {
       </div>
 
       {user.plan === "free" && (
-        <Link href="/app/planes" className="flex items-center gap-3 rounded-2xl bg-violet-tint p-4">
+        <Link href="/app/planes" className="flex items-center gap-3 rounded-2xl border border-violet/30 bg-violet-tint p-4 transition hover:-translate-y-0.5 hover:border-violet-soft/60 hover:shadow-[0_10px_30px_-12px_rgb(91_61_245/0.6)]">
           <div className="flex-1">
             <p className="text-sm font-bold">Más redes e ideas ilimitadas</p>
             <p className="text-sm text-muted">Disponible en el plan Pro</p>

@@ -32,13 +32,13 @@ export default async function Dms({ searchParams }: { searchParams: Promise<{ av
             </div>
             <form action={toggleAutomation}>
               <input type="hidden" name="id" value={a.id} />
-              <button role="switch" aria-checked={a.active} aria-label={`Activar o pausar ${a.name}`} className={`flex h-7 w-12 rounded-full p-0.5 ${a.active ? "justify-end bg-[#1BA35A]" : "justify-start bg-[#3a3a4a]"}`}>
+              <button role="switch" aria-checked={a.active} aria-label={`Activar o pausar ${a.name}`} className={`flex h-7 w-12 cursor-pointer rounded-full p-0.5 transition hover:brightness-125 ${a.active ? "justify-end bg-[#1BA35A]" : "justify-start bg-[#3a3a4a]"}`}>
                 <span className="size-6 rounded-full bg-text" />
               </button>
             </form>
             <form action={deleteAutomation}>
               <input type="hidden" name="id" value={a.id} />
-              <button className="min-h-10 px-1 text-xs text-muted hover:text-danger">Borrar</button>
+              <button className="min-h-10 cursor-pointer rounded-lg px-2 text-xs text-muted hover:bg-danger/10 hover:text-danger">Borrar</button>
             </form>
           </div>
         ))}

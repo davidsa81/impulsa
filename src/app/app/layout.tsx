@@ -15,17 +15,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <Nav />
         </nav>
         <div className="absolute inset-x-3 bottom-5 hidden flex-col gap-2 md:flex">
-          <Link href="/app/planes" className="rounded-xl border border-line px-3 py-2.5 text-sm">
+          <Link href="/app/planes" className="rounded-xl border border-line px-3 py-2.5 text-sm hover:border-violet-soft/50 hover:bg-violet-tint">
             <span className="block text-xs font-bold tracking-wide text-gold">PLAN {plan(user.plan).name.toUpperCase()}</span>
             <span className="text-muted">Ver planes</span>
           </Link>
-          <form action={logout}><button className="w-full rounded-xl px-3 py-2 text-left text-sm text-muted hover:text-text">Cerrar sesión</button></form>
+          <form action={logout}><button className="w-full cursor-pointer rounded-xl px-3 py-2 text-left text-sm text-muted hover:bg-surface-2 hover:text-text">Cerrar sesión</button></form>
         </div>
       </aside>
       <main className="mx-auto w-full max-w-3xl px-5 pt-6 pb-32 md:px-10 md:pt-10 md:pb-12">
         <div className="mb-5 flex items-center justify-between md:hidden">
           <Logo size={28} />
-          <Link href="/app/planes" className="chip bg-violet-tint text-violet-soft">{plan(user.plan).name}</Link>
+          <Link href="/app/planes" className="chip bg-violet-tint text-violet-soft hover:brightness-125">{plan(user.plan).name}</Link>
         </div>
         <p className="sr-only">Marca activa: {brand.name}</p>
         {children}

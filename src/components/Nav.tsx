@@ -21,11 +21,11 @@ export function Nav() {
           key={item.href}
           href={item.href}
           aria-current={active(item.href) ? "page" : undefined}
-          className={`flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[11px] md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:text-sm ${
-            active(item.href) ? "font-bold text-gold md:bg-surface-2" : "text-muted hover:text-text"
+          className={`group flex min-h-11 flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[11px] md:flex-none md:flex-row md:justify-start md:gap-3 md:px-3 md:text-sm ${
+            active(item.href) ? "font-bold text-gold md:bg-surface-2 md:shadow-[inset_2px_0_0_var(--color-gold)]" : "text-muted hover:bg-surface-2/60 hover:text-text"
           }`}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">{item.icon}</svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="transition-transform duration-200 group-hover:scale-110">{item.icon}</svg>
           {item.label}
         </Link>
       ))}
