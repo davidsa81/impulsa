@@ -5,7 +5,9 @@ function required(name: string): string {
 }
 
 export const env = {
-  appUrl: () => process.env.APP_URL ?? "http://localhost:3000",
+  appUrl: () =>
+    process.env.APP_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   authSecret: () => required("AUTH_SECRET"),
   encryptionKey: () => required("ENCRYPTION_KEY"),
   cronSecret: () => process.env.CRON_SECRET,

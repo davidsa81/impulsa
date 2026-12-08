@@ -2,14 +2,14 @@
 
 App para ganar seguidores reales en redes sociales: ideas de contenido con IA, publicación automática a la mejor hora, comentario → DM automático y analítica. Multi-marca: una cuenta de Facebook puede importar **todas las páginas que administra** (con su Instagram profesional) y repartirlas entre marcas.
 
-Stack: Next.js 15 (App Router, server actions) · Prisma (SQLite en local, Postgres en producción) · Tailwind 4 · API de Claude · Graph API de Meta.
+Stack: Next.js 15 (App Router, server actions) · Prisma + Postgres · Tailwind 4 · API de Claude · Graph API de Meta.
 
 ## Arrancar en local
 
 ```bash
 npm install
-cp .env.example .env    # rellena AUTH_SECRET, ENCRYPTION_KEY y CRON_SECRET (openssl rand -base64 32)
-npx prisma db push
+cp .env.example .env    # pon tu Postgres y rellena AUTH_SECRET, ENCRYPTION_KEY y CRON_SECRET (openssl rand -base64 32)
+npx prisma migrate deploy
 npm run dev
 ```
 
@@ -41,14 +41,26 @@ Limitaciones de Meta a tener en cuenta:
 - Instagram exige imagen (URL pública) para publicar.
 - El DM privado solo se puede enviar una vez por comentario y en los 7 días siguientes.
 
+## Publicar en Vercel
+
+1. En https://vercel.com: **Add New → Project** e importa el repositorio `impulsa` de GitHub.
+2. Antes de desplegar, en **Environment Variables** añade:
+   - `AUTH_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET`: textos largos aleatorios (`openssl rand -base64 32`).
+   - `BILLING_TEST_MODE` = `1` (opcional, para probar los planes sin pagar).
+   - Más adelante, `ANTHROPIC_API_KEY` y las de Meta.
+3. Pulsa **Deploy**. El primer despliegue fallará porque aún no hay base de datos; es normal.
+4. En el proyecto: **Storage → Create Database → Neon (Postgres)** y conéctala al proyecto. Crea `DATABASE_URL` y `DATABASE_URL_UNPOOLED`.
+5. **Deployments → ⋯ → Redeploy**. En cada despliegue se aplican solas las migraciones (`prisma migrate deploy`).
+
+No cambies `ENCRYPTION_KEY` después: los tokens de las redes guardados se volverían ilegibles.
+
 ## Tareas programadas
 
-`/api/cron` publica los posts cuya hora ha llegado y `/api/cron?task=snapshot` guarda la foto diaria de seguidores. Se llaman con la cabecera `Authorization: Bearer $CRON_SECRET`. `vercel.json` ya los programa (cada 10 min y a diario). En el plan gratuito de Vercel los cron solo pueden ser diarios; usa otro programador si lo necesitas.
+`/api/cron` publica los posts cuya hora ha llegado y `/api/cron?task=snapshot` guarda la foto diaria de seguidores. Se llaman con la cabecera `Authorization: Bearer $CRON_SECRET`; Vercel la añade sola en sus cron.
 
-## Producción
-
-- Cambia `provider = "sqlite"` por `"postgresql"` en `prisma/schema.prisma` y pon la `DATABASE_URL` de Postgres (Neon, Supabase, RDS…).
-- Define todas las variables de `.env.example` y `APP_URL` con tu dominio.
+El plan gratuito de Vercel solo permite cron **diarios**, así que `vercel.json` publica una vez al día (7:00 UTC). Para publicar a la hora exacta, crea una tarea gratuita en https://cron-job.org:
+- URL: `https://TU_DOMINIO/api/cron`, cada 5 minutos.
+- Cabecera `Authorization: Bearer TU_CRON_SECRET`.
 
 ## Estructura
 
