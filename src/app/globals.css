@@ -21,7 +21,7 @@
   --font-display: var(--font-grotesk), var(--font-inter), sans-serif;
 }
 
-html { background: var(--color-ink); color: var(--color-text); color-scheme: dark; }
+html { background: var(--color-ink); color: var(--color-text); color-scheme: dark; scroll-behavior: smooth; }
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

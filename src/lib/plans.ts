@@ -19,3 +19,10 @@ export const PLANS: Record<PlanId, {
 export function plan(id: string) {
   return PLANS[(id in PLANS ? id : "free") as PlanId];
 }
+
+export const PLAN_COPY: Record<PlanId, { tagline: string; features: string[] }> = {
+  free: { tagline: "Para empezar a probar", features: ["1 marca y 1 red social", "10 ideas con IA al mes", "1 automatización de DMs", "Analítica básica"] },
+  pro: { tagline: "Para creadores que van en serio", features: ["3 redes sociales", "Ideas con IA ilimitadas", "Piloto automático", "10 automatizaciones de DMs"] },
+  business: { tagline: "Para negocios con varias redes", features: ["Hasta 10 redes", "Respuestas a comentarios con IA", "50 automatizaciones de DMs", "Analítica avanzada"] },
+  agency: { tagline: "Para agencias y freelances", features: ["Hasta 10 marcas de clientes", "50 redes sociales", "Equipo y aprobación de clientes", "Informes por marca"] },
+};
